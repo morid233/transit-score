@@ -105,7 +105,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 3,
+    "crowdedness": 2,
     "taxi_friendly": 3,
     "peak_months": [
       4,
@@ -128,7 +128,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 3,
+    "crowdedness": 2,
     "taxi_friendly": 3,
     "peak_months": [
       3,
@@ -151,7 +151,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 3,
+    "crowdedness": 2,
     "taxi_friendly": 4,
     "peak_months": [
       3,
@@ -174,7 +174,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 3,
+    "crowdedness": 2,
     "taxi_friendly": 3,
     "peak_months": [
       3,
@@ -195,7 +195,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 3,
+    "crowdedness": 2,
     "taxi_friendly": 3,
     "peak_months": [
       3,
@@ -218,7 +218,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 3,
+    "crowdedness": 2,
     "taxi_friendly": 3,
     "peak_months": [
       4,
@@ -241,7 +241,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 3,
+    "crowdedness": 2,
     "taxi_friendly": 4,
     "peak_months": [
       4,
@@ -287,7 +287,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 4,
+    "crowdedness": 3,
     "taxi_friendly": 4,
     "peak_months": [
       3,
@@ -332,7 +332,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 4,
+    "crowdedness": 3,
     "taxi_friendly": 3,
     "peak_months": [
       7,
@@ -376,7 +376,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 4,
+    "crowdedness": 3,
     "taxi_friendly": 4,
     "peak_months": [
       7,
@@ -400,7 +400,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 4,
+    "crowdedness": 3,
     "taxi_friendly": 4,
     "peak_months": [
       4,
@@ -421,7 +421,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 4,
+    "crowdedness": 3,
     "taxi_friendly": 4,
     "peak_months": [
       3,
@@ -443,7 +443,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 4,
+    "crowdedness": 2,
     "taxi_friendly": 4,
     "peak_months": [
       1,
@@ -468,7 +468,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 4,
+    "crowdedness": 3,
     "taxi_friendly": 4,
     "peak_months": [
       4,
@@ -512,7 +512,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 4,
+    "crowdedness": 3,
     "taxi_friendly": 3,
     "peak_months": [
       7,
@@ -554,7 +554,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 4,
+    "crowdedness": 3,
     "taxi_friendly": 3,
     "peak_months": [
       1,
@@ -644,7 +644,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 4,
+    "crowdedness": 3,
     "taxi_friendly": 4,
     "peak_months": [
       7,
@@ -665,7 +665,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 4,
+    "crowdedness": 3,
     "taxi_friendly": 4,
     "peak_months": [
       3,
@@ -774,7 +774,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 4,
+    "crowdedness": 3,
     "taxi_friendly": 4,
     "peak_months": [
       3,
@@ -818,7 +818,7 @@
       "微信",
       "支付宝"
     ],
-    "crowdedness": 5,
+    "crowdedness": 3,
     "taxi_friendly": 4,
     "peak_months": [
       4,
@@ -994,6 +994,181 @@
       2,
       11,
       12
+    ]
+  },
+  "台州": {
+    "name": "台州",
+    "pinyin": "Taizhou",
+    "tier": "三线",
+    "metro_lines": 2,
+    "metro_stations": 30,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "台州轨道APP",
+      "台州通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      4,
+      5,
+      7,
+      8
+    ]
+  },
+  "嘉兴": {
+    "name": "嘉兴",
+    "pinyin": "Jiaxing",
+    "tier": "三线",
+    "metro_lines": 1,
+    "metro_stations": 16,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "嘉兴轨道APP",
+      "嘉兴交通卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      4,
+      5
+    ]
+  },
+  "三亚": {
+    "name": "三亚",
+    "pinyin": "Sanya",
+    "tier": "三线",
+    "metro_lines": 1,
+    "metro_stations": 15,
+    "starting_fare": 3,
+    "has_airport_express": false,
+    "payment_methods": [
+      "三亚公交卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 2,
+    "taxi_friendly": 3,
+    "peak_months": [
+      1,
+      2,
+      11,
+      12
+    ]
+  },
+  "银川": {
+    "name": "银川",
+    "pinyin": "Yinchuan",
+    "tier": "三线",
+    "metro_lines": 1,
+    "metro_stations": 12,
+    "starting_fare": 1,
+    "has_airport_express": false,
+    "payment_methods": [
+      "银川通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      5,
+      6,
+      9,
+      10
+    ]
+  },
+  "西宁": {
+    "name": "西宁",
+    "pinyin": "Xining",
+    "tier": "三线",
+    "metro_lines": 1,
+    "metro_stations": 10,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "西宁公交卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      7,
+      8
+    ]
+  },
+  "桂林": {
+    "name": "桂林",
+    "pinyin": "Guilin",
+    "tier": "三线",
+    "metro_lines": 0,
+    "metro_stations": 0,
+    "starting_fare": 1,
+    "has_airport_express": false,
+    "payment_methods": [
+      "桂林出行网",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 2,
+    "taxi_friendly": 3,
+    "peak_months": [
+      4,
+      5,
+      7,
+      8,
+      9,
+      10
+    ]
+  },
+  "海口": {
+    "name": "海口",
+    "pinyin": "Haikou",
+    "tier": "三线",
+    "metro_lines": 1,
+    "metro_stations": 20,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "海口公交卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 4,
+    "peak_months": [
+      1,
+      2,
+      11,
+      12
+    ]
+  },
+  "拉萨": {
+    "name": "拉萨",
+    "pinyin": "Lhasa",
+    "tier": "三线",
+    "metro_lines": 0,
+    "metro_stations": 0,
+    "starting_fare": 1,
+    "has_airport_express": false,
+    "payment_methods": [
+      "拉萨公交卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 2,
+    "peak_months": [
+      7,
+      8,
+      9
     ]
   }
 }

@@ -1,42 +1,78 @@
 """
-评分引擎 - 第2层核心模块
-职责：接收城市名 → 从数据层取原始数据 → 计算各维度得分 → 输出评分卡
+评分引擎 - 第2层
+排名制 + 密度维度，旺季大幅降分
 """
 
 from layer_data.city_loader import CityLoader
-from infra.logger import log
 
 
 class ScoringEngine:
 
     DIMENSIONS = [
-        {"key": "metro_scale",   "label": "地铁规模", "icon": "🚇", "weight": 0.25},
-        {"key": "payment_ease",  "label": "支付便利", "icon": "💳", "weight": 0.15},
+        {"key": "metro_scale",   "label": "地铁规模", "icon": "🚇", "weight": 0.40},
+        {"key": "network_density","label":"路网密度",  "icon": "🕸️", "weight": 0.20},
         {"key": "airport_access","label": "机场通达", "icon": "✈️", "weight": 0.15},
-        {"key": "fare_friendly", "label": "票价友好", "icon": "💰", "weight": 0.15},
-        {"key": "crowdedness",   "label": "拥挤程度", "icon": "⚡", "weight": 0.15},
-        {"key": "taxi_friendly", "label": "打车友好", "icon": "🚕", "weight": 0.15},
+        {"key": "fare_friendly", "label": "票价友好", "icon": "💰", "weight": 0.10},
+        {"key": "crowdedness",   "label": "拥挤程度", "icon": "⚡", "weight": 0.10},
+        {"key": "taxi_friendly", "label": "打车友好", "icon": "🚕", "weight": 0.05},
     ]
 
     def __init__(self, loader: CityLoader) -> None:
         self._loader = loader
-        self._max_vals: dict = {}
+        self._all_cities: list[dict] = []
+        self._rank_cache: dict[str, dict] = {}
+
+    def _build_rankings(self):
+        """启动时预计算所有城市的排名"""
+        self._all_cities = self._loader.get_all_cities()
+        if not self._all_cities:
+            return
+
+        # 综合规模分 = 线路*0.5 + 站点*0.5（归一化前的原始分）
+        scale_scores = []
+        density_scores = []
+        for c in self._all_cities:
+            raw_scale = c["metro_lines"] * 0.5 + c["metro_stations"] * 0.5
+            raw_density = c["metro_stations"] / max(c["metro_lines"], 1)
+            scale_scores.append((c["name"], raw_scale))
+            density_scores.append((c["name"], raw_density))
+
+        scale_scores.sort(key=lambda x: x[1])
+        density_scores.sort(key=lambda x: x[1])
+
+        n = len(scale_scores)
+        for rank_idx, (name, _) in enumerate(scale_scores):
+            if name not in self._rank_cache:
+                self._rank_cache[name] = {}
+            self._rank_cache[name]["scale_rank"] = int(10 + (rank_idx / max(n - 1, 1)) * 90)
+
+        for rank_idx, (name, _) in enumerate(density_scores):
+            if name not in self._rank_cache:
+                self._rank_cache[name] = {}
+            self._rank_cache[name]["density_rank"] = int(10 + (rank_idx / max(n - 1, 1)) * 90)
+
+    # ── 主入口 ────────────────────────
 
     def score_city(self, city_name: str, peak_season: bool = False) -> dict | None:
         if not self._loader.city_exists(city_name):
             return None
 
-        self._max_vals = self._loader.get_max_values()
+        # 动态城市不在缓存中 → 重建排名
+        if city_name not in self._rank_cache:
+            self._build_rankings()
+
+        ranks = self._rank_cache.get(city_name, {"scale_rank": 20, "density_rank": 20})
+
         scores = {
-            "metro_scale":    self._score_metro_scale(city_name),
-            "payment_ease":   self._score_payment_ease(city_name),
-            "airport_access": self._score_airport_access(city_name),
-            "fare_friendly":  self._score_fare_friendly(city_name),
-            "crowdedness":    self._score_crowdedness(city_name, peak_season),
-            "taxi_friendly":  self._score_taxi_friendly(city_name, peak_season),
+            "metro_scale":    ranks["scale_rank"],
+            "network_density": ranks["density_rank"],
+            "airport_access": 100 if self._loader.has_airport_express(city_name) else 40,
+            "fare_friendly":  self._score_fare(city_name),
+            "crowdedness":    self._score_crowd(city_name, peak_season),
+            "taxi_friendly":  self._score_taxi(city_name, peak_season),
         }
 
-        total = self._calc_total(scores)
+        total = sum(scores[d["key"]] * d["weight"] for d in self.DIMENSIONS)
 
         return {
             "city_name": city_name,
@@ -57,39 +93,21 @@ class ScoringEngine:
         results.sort(key=lambda c: c["total"], reverse=True)
         return results
 
-    def _score_metro_scale(self, name: str) -> int:
-        lines = self._loader.get_metro_lines(name)
-        stations = self._loader.get_metro_stations(name)
-        line_score = (lines / max(self._max_vals["max_lines"], 1)) * 60
-        station_score = (stations / max(self._max_vals["max_stations"], 1)) * 40
-        return min(round(line_score + station_score), 100)
+    # ── 维度计算 ──────────────────────
 
-    def _score_payment_ease(self, name: str) -> int:
-        count = self._loader.get_payment_count(name)
-        return min(round(count / max(self._max_vals["max_payment"], 1) * 100), 100)
-
-    def _score_airport_access(self, name: str) -> int:
-        return 100 if self._loader.has_airport_express(name) else 50
-
-    def _score_fare_friendly(self, name: str) -> int:
+    def _score_fare(self, name: str) -> int:
         fare = self._loader.get_starting_fare(name)
-        fare_map = {1: 100, 2: 90, 3: 75, 4: 55, 5: 35, 6: 20}
-        return fare_map.get(fare, max(100 - fare * 15, 10))
+        fare_map = {1: 100, 2: 90, 3: 70, 4: 45, 5: 25, 6: 10}
+        return fare_map.get(fare, max(100 - fare * 18, 5))
 
-    def _score_crowdedness(self, name: str, peak_season: bool = False) -> int:
+    def _score_crowd(self, name: str, peak: bool = False) -> int:
         raw = self._loader.get_crowdedness(name)
-        if peak_season:
-            raw = max(raw - 2, 1)      # 旺季拥挤度降 2 级
+        if peak:
+            raw = max(raw - 3, 1)       # 旺季直接 -3（之前 -2，不够狠）
         return raw * 20
 
-    def _score_taxi_friendly(self, name: str, peak_season: bool = False) -> int:
+    def _score_taxi(self, name: str, peak: bool = False) -> int:
         raw = self._loader.get_taxi_friendly(name)
-        if peak_season:
-            raw = max(raw - 1, 1)      # 旺季打车难度 +1 级
+        if peak:
+            raw = max(raw - 2, 1)       # 旺季 -2
         return raw * 20
-
-    def _calc_total(self, scores: dict[str, int]) -> float:
-        total = 0.0
-        for dim in self.DIMENSIONS:
-            total += scores[dim["key"]] * dim["weight"]
-        return total
