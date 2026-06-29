@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transit Radar - 城市交通评分</title>
+<style>
+/* ═══════════════════════════════════════════
+   CSS - 层叠样式表，管页面好不好看
+
+   概念:
+   选择器 { 属性: 值; }
+   #id   → 选中 id="xxx" 的元素
+   .class → 选中 class="xxx" 的所有元素
+   body  → 选中 <body> 标签
+   ═══════════════════════════════════════════ */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: #f5f5f7;
+    color: #1d1d1f;
+    min-height: 100vh;
+}
+
+/* ── 顶部 ── */
+header {
+    background: #1d1d1f;
+    color: white;
+    padding: 24px 0;
+    text-align: center;
+}
+header h1 { font-size: 28px; font-weight: 700; }
+header p  { color: #a1a1a6; margin-top: 4px; }
+
+/* ── 主容器 ── */
+main { max-width: 960px; margin: 0 auto; padding: 32px 20px; }
+
+/* ── 搜索区 ── */
+.search-box {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 32px;
+    align-items: center;
+}
+.search-box input {
+    flex: 1;
+    padding: 14px 18px;
+    font-size: 18px;
+    border: 2px solid #d2d2d7;
+    border-radius: 12px;
+    outline: none;
+    transition: border-color 0.2s;
+}
+.search-box input:focus { border-color: #0071e3; }
+.search-box button {
+    padding: 14px 28px;
+    font-size: 17px;
+    font-weight: 600;
+    background: #0071e3;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.search-box button:hover { background: #0077ed; }
+.search-box button:disabled { background: #a1a1a6; cursor: not-allowed; }
+
+.peak-toggle {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 15px; font-weight: 500; cursor: pointer;
+    padding: 8px 14px; border-radius: 10px; background: #f5f5f7;
+    white-space: nowrap; user-select: none;
+}
+.peak-toggle input { width: 18px; height: 18px; cursor: pointer; }
+
+.peak-badge {
+    display: inline-block; background: #ff9500; color: white;
+    padding: 3px 10px; border-radius: 12px; font-size: 12px; font-weight: 600;
+    margin-left: 8px;
+}
+.peak-months {
+    font-size: 13px; color: #86868b; margin-top: 4px;
+}
+
+/* ── 提示文字 ── */
+.hint {
+    font-size: 14px;
+    color: #86868b;
+    margin: -20px 0 32px;
+}
+
+/* ── Loading ── */
+.loader {
+    display: none;
+    text-align: center;
+    padding: 60px 0;
+    color: #86868b;
+}
+.loader.show { display: block; }
+.spinner {
+    width: 40px; height: 40px;
+    border: 4px solid #e8e8ed;
+    border-top-color: #0071e3;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    margin: 0 auto 16px;
+}
+@keyframes spin { to { transform: rotate(360deg); } }
+
+/* ── 结果卡片 ── */
+.results { display: none; }
+.results.show { display: block; }
+
+.city-card {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 20px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+.city-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+.city-name { font-size: 22px; font-weight: 700; }
+.city-tier {
+    font-size: 13px;
+    background: #f5f5f7;
+    padding: 4px 12px;
+    border-radius: 20px;
+    color: #86868b;
+}
+.total-score {
+    font-size: 48px;
+    font-weight: 800;
+    color: #0071e3;
+}
+
+/* ── 维度条 ── */
+.dim-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+}
+.dim-icon  { width: 28px; text-align: center; font-size: 18px; }
+.dim-label { width: 80px; font-size: 14px; font-weight: 500; color: #1d1d1f; }
+.dim-bar-bg {
+    flex: 1;
+    height: 10px;
+    background: #f0f0f0;
+    border-radius: 5px;
+    overflow: hidden;
+}
+.dim-bar-fill {
+    height: 100%;
+    border-radius: 5px;
+    transition: width 0.6s ease;
+    background: #0071e3;
+}
+.dim-bar-fill.low  { background: #ff3b30; }
+.dim-bar-fill.mid  { background: #ff9500; }
+.dim-bar-fill.high { background: #34c759; }
+.dim-score { width: 36px; text-align: right; font-size: 14px; font-weight: 600; }
+
+/* ── 对比模式 ── */
+.compare-strip {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+}
+.compare-tag {
+    background: #e8e8ed;
+    padding: 6px 14px;
+    border-radius: 20px;
+    font-size: 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    cursor: default;
+}
+.compare-tag .remove {
+    cursor: pointer;
+    font-weight: bold;
+    color: #86868b;
+}
+.compare-tag .remove:hover { color: #ff3b30; }
+
+/* ── 错误显示 ── */
+.error-box {
+    background: #fff2f0;
+    border: 1px solid #ffccc7;
+    color: #a8071a;
+    padding: 16px 20px;
+    border-radius: 12px;
+    display: none;
+    margin-bottom: 20px;
+}
+.error-box.show { display: block; }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════
+     HTML - 超文本标记语言，管页面有什么内容
+
+     每个 <tag> 是一个元素
+     <div>     → 万能容器（盒子）
+     <input>   → 输入框
+     <button>  → 按钮
+     ═══════════════════════════════════════════ -->
+
+<header>
+    <h1>🚇 Transit Radar</h1>
+    <p>城市公共交通评分 · 输入任意城市名，实时查询 + 多维度评分</p>
+</header>
+
+<main>
+    <!-- 搜索栏 -->
+    <div class="search-box">
+        <input id="cityInput" type="text" placeholder="输入城市名，如：昆明、厦门、拉萨..."
+               autofocus>
+        <button id="searchBtn" onclick="doSearch()">🔍 评分</button>
+        <button id="compareBtn" onclick="doCompare()" style="background:#5856d6;">📊 加入对比</button>
+        <label class="peak-toggle">
+            <input type="checkbox" id="peakCheck" onchange="onPeakChange()">
+            <span>🏖️ 旅游旺季</span>
+        </label>
+    </div>
+    <p class="hint">45 个城市秒出 · 其他城市实时查询 Wikimedia（约 3-5 秒）</p>
+
+    <!-- 对比条 -->
+    <div id="compareStrip" class="compare-strip"></div>
+
+    <!-- Loading -->
+    <div id="loader" class="loader">
+        <div class="spinner"></div>
+        <p id="loaderText">正在查询...</p>
+    </div>
+
+    <!-- 错误提示 -->
+    <div id="errorBox" class="error-box"></div>
+
+    <!-- 结果区 -->
+    <div id="results" class="results"></div>
+</main>
+
+<!-- ═══════════════════════════════════════════
+     JavaScript - 管页面的交互逻辑
+
+     概念:
+     document.getElementById("xxx")  → 从 HTML 里找到 id="xxx" 的元素
+     .innerHTML                       → 修改元素内部的内容
+     .classList.add("show")           → 给元素加 CSS 类，让隐藏的东西显示出来
+     fetch(url)                       → 调后端 API（HTTP 请求）
+     await                            → 等异步操作完成（网络请求要时间）
+     async function                   → 函数里可以用 await
+     JSON.stringify(data, null, 2)    → 把 JS 对象转成好看的 JSON 字符串
+     ═══════════════════════════════════════════ -->
+
+<script>
+// ── 配置 ──
+const API = "http://localhost:8000";
+let compareList = [];
+let peakMode = false;
+
+function onPeakChange() {
+    peakMode = document.getElementById("peakCheck").checked;
+    if (compareList.length >= 2) refreshCompare();
+    else if (compareList.length === 1) doSearchFor(compareList[0]);
+}
+
+function peakParam() { return peakMode ? "&peak=true" : ""; }
+
+// ── 搜索入口 ──
+async function doSearch() {
+    const city = getInput();
+    if (!city) return;
+    doSearchFor(city);
+}
+
+async function doSearchFor(city) {
+    compareList = [city];
+    renderCompareTags();
+    const modeLabel = peakMode ? "（旅游旺季）" : "";
+    showLoading(`正在查询「${city}」${modeLabel}...`);
+    const result = await fetchJson(`${API}/api/score/${encodeURIComponent(city)}?peak=${peakMode}`);
+    hideLoading();
+    if (result.error) { showError(result.error); return; }
+    hideError();
+    renderResults([result], false);
+}
+
+// ── 加入对比 ──
+function doCompare() {
+    const city = getInput();
+    if (!city) return;
+    if (compareList.includes(city)) {
+        showError("这个城市已经在对比列表里了");
+        return;
+    }
+    compareList.push(city);
+    renderCompareTags();
+    if (compareList.length >= 2) refreshCompare();
+}
+
+// ── 刷新对比 ──
+async function refreshCompare() {
+    const modeLabel = peakMode ? "（旅游旺季）" : "";
+    showLoading(`正在对比${modeLabel}...`);
+    const q = compareList.join(",");
+    const data = await fetchJson(`${API}/api/compare?q=${encodeURIComponent(q)}&peak=${peakMode}`);
+    hideLoading();
+    if (data.error) { showError(data.error); return; }
+    hideError();
+    renderResults(data, true);
+}
+
+// ── 调用后端 ──
+async function fetchJson(url) {
+    try {
+        const resp = await fetch(url);
+        // fetch() 发送 HTTP 请求，await 等服务器响应
+        return await resp.json();  // .json() 把响应体解析成 JS 对象
+    } catch (e) {
+        return { error: "网络请求失败，请确认后端已启动（uvicorn app:app --reload）" };
+    }
+}
+
+// ── 渲染评分卡 ──
+function renderResults(cards, isCompare) {
+    const container = document.getElementById("results");
+    let html = "";
+    cards.forEach((card, idx) => {
+        const rank = isCompare ? `<span style="color:#0071e3;">#${idx + 1}</span>` : "";
+        const peakBadge = card.peak_season ? '<span class="peak-badge">🏖 旺季</span>' : "";
+        const peakMonths = (card.peak_months && card.peak_months.length > 0)
+            ? `<div class="peak-months">📅 旅游旺季：${card.peak_months.map(m => m + '月').join('、')}</div>`
+            : "";
+        html += `
+        <div class="city-card">
+            <div class="city-header">
+                <div>
+                    <span class="city-name">${rank} ${card.city_name}</span>
+                    ${card.tier ? `<span class="city-tier">${card.tier}</span>` : ""}
+                    ${peakBadge}
+                    ${peakMonths}
+                </div>
+                <div class="total-score">${card.total}<span style="font-size:20px;color:#86868b;">/100</span></div>
+            </div>
+            ${renderDimBars(card.scores, card.dims)}
+        </div>`;
+    });
+    container.innerHTML = html;
+    container.classList.add("show");
+}
+
+function renderDimBars(scores, dims) {
+    // 把每个维度的分数变成进度条 HTML
+    if (!dims) return "";
+    return dims.map(d => {
+        const score = scores[d.key];
+        let colorClass = "low";
+        if (score >= 70) colorClass = "high";
+        else if (score >= 40) colorClass = "mid";
+        return `
+        <div class="dim-row">
+            <span class="dim-icon">${d.icon}</span>
+            <span class="dim-label">${d.label}</span>
+            <div class="dim-bar-bg">
+                <div class="dim-bar-fill ${colorClass}" style="width:${score}%"></div>
+            </div>
+            <span class="dim-score">${score}</span>
+        </div>`;
+    }).join("");  // join("") 把数组元素拼成一个大字符串
+}
+
+// ── 对比标签 ──
+function renderCompareTags() {
+    const strip = document.getElementById("compareStrip");
+    strip.innerHTML = compareList.map(c =>
+        `<span class="compare-tag">
+            ${c} <span class="remove" onclick="removeCompare('${c}')">✕</span>
+        </span>`
+    ).join("");
+}
+
+function removeCompare(city) {
+    compareList = compareList.filter(c => c !== city);
+    renderCompareTags();
+    if (compareList.length >= 2) refreshCompare();
+    else if (compareList.length === 1) {
+        doSearchFor(compareList[0]);
+    } else {
+        document.getElementById("results").classList.remove("show");
+    }
+}
+
+// ── 工具函数 ──
+function getInput() {
+    const val = document.getElementById("cityInput").value.trim();
+    if (!val) {
+        showError("请输入城市名");
+        return "";
+    }
+    return val;
+}
+
+function showLoading(msg) {
+    const loader = document.getElementById("loader");
+    document.getElementById("loaderText").textContent = msg;
+    loader.classList.add("show");
+    document.getElementById("results").classList.remove("show");
+    hideError();
+}
+
+function hideLoading() {
+    document.getElementById("loader").classList.remove("show");
+}
+
+function showError(msg) {
+    const box = document.getElementById("errorBox");
+    box.textContent = "⚠ " + msg;
+    box.classList.add("show");
+}
+
+function hideError() {
+    document.getElementById("errorBox").classList.remove("show");
+}
+
+// ── 回车键触发搜索 ──
+document.getElementById("cityInput").addEventListener("keydown", e => {
+    if (e.key === "Enter") doSearch();
+});
+</script>
+</body>
+</html>

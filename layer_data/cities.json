@@ -1,0 +1,999 @@
+{
+  "北京": {
+    "name": "北京",
+    "pinyin": "Beijing",
+    "tier": "一线",
+    "metro_lines": 27,
+    "metro_stations": 490,
+    "starting_fare": 3,
+    "has_airport_express": true,
+    "payment_methods": [
+      "亿通行APP",
+      "交通一卡通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 2,
+    "taxi_friendly": 2,
+    "peak_months": [
+      4,
+      5,
+      9,
+      10
+    ]
+  },
+  "上海": {
+    "name": "上海",
+    "pinyin": "Shanghai",
+    "tier": "一线",
+    "metro_lines": 20,
+    "metro_stations": 508,
+    "starting_fare": 3,
+    "has_airport_express": true,
+    "payment_methods": [
+      "Metro大都会",
+      "上海交通卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 2,
+    "taxi_friendly": 2,
+    "peak_months": [
+      4,
+      5,
+      9,
+      10
+    ]
+  },
+  "广州": {
+    "name": "广州",
+    "pinyin": "Guangzhou",
+    "tier": "一线",
+    "metro_lines": 18,
+    "metro_stations": 320,
+    "starting_fare": 2,
+    "has_airport_express": true,
+    "payment_methods": [
+      "广州地铁APP",
+      "羊城通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 2,
+    "taxi_friendly": 3,
+    "peak_months": [
+      3,
+      4,
+      10,
+      11
+    ]
+  },
+  "深圳": {
+    "name": "深圳",
+    "pinyin": "Shenzhen",
+    "tier": "一线",
+    "metro_lines": 17,
+    "metro_stations": 360,
+    "starting_fare": 2,
+    "has_airport_express": true,
+    "payment_methods": [
+      "深圳通",
+      "深圳地铁APP",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 3,
+    "taxi_friendly": 4,
+    "peak_months": [
+      1,
+      2,
+      11,
+      12
+    ]
+  },
+  "成都": {
+    "name": "成都",
+    "pinyin": "Chengdu",
+    "tier": "新一线",
+    "metro_lines": 14,
+    "metro_stations": 330,
+    "starting_fare": 2,
+    "has_airport_express": true,
+    "payment_methods": [
+      "天府通",
+      "成都地铁APP",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 3,
+    "taxi_friendly": 3,
+    "peak_months": [
+      4,
+      5,
+      9,
+      10
+    ]
+  },
+  "杭州": {
+    "name": "杭州",
+    "pinyin": "Hangzhou",
+    "tier": "新一线",
+    "metro_lines": 12,
+    "metro_stations": 260,
+    "starting_fare": 2,
+    "has_airport_express": true,
+    "payment_methods": [
+      "杭州地铁APP",
+      "杭州通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 3,
+    "taxi_friendly": 3,
+    "peak_months": [
+      3,
+      4,
+      5,
+      10
+    ]
+  },
+  "重庆": {
+    "name": "重庆",
+    "pinyin": "Chongqing",
+    "tier": "新一线",
+    "metro_lines": 11,
+    "metro_stations": 270,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "渝畅行",
+      "重庆畅通卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 3,
+    "taxi_friendly": 4,
+    "peak_months": [
+      3,
+      4,
+      10,
+      11
+    ]
+  },
+  "武汉": {
+    "name": "武汉",
+    "pinyin": "Wuhan",
+    "tier": "新一线",
+    "metro_lines": 12,
+    "metro_stations": 300,
+    "starting_fare": 2,
+    "has_airport_express": true,
+    "payment_methods": [
+      "Metro新时代",
+      "武汉通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 3,
+    "taxi_friendly": 3,
+    "peak_months": [
+      3,
+      4
+    ]
+  },
+  "南京": {
+    "name": "南京",
+    "pinyin": "Nanjing",
+    "tier": "新一线",
+    "metro_lines": 13,
+    "metro_stations": 240,
+    "starting_fare": 2,
+    "has_airport_express": true,
+    "payment_methods": [
+      "南京地铁APP",
+      "金陵通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 3,
+    "taxi_friendly": 3,
+    "peak_months": [
+      3,
+      4,
+      5,
+      10
+    ]
+  },
+  "西安": {
+    "name": "西安",
+    "pinyin": "Xi'an",
+    "tier": "新一线",
+    "metro_lines": 9,
+    "metro_stations": 210,
+    "starting_fare": 2,
+    "has_airport_express": true,
+    "payment_methods": [
+      "西安地铁APP",
+      "长安通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 3,
+    "taxi_friendly": 3,
+    "peak_months": [
+      4,
+      5,
+      9,
+      10
+    ]
+  },
+  "长沙": {
+    "name": "长沙",
+    "pinyin": "Changsha",
+    "tier": "新一线",
+    "metro_lines": 7,
+    "metro_stations": 160,
+    "starting_fare": 2,
+    "has_airport_express": true,
+    "payment_methods": [
+      "长沙地铁APP",
+      "潇湘卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 3,
+    "taxi_friendly": 4,
+    "peak_months": [
+      4,
+      5,
+      10,
+      11
+    ]
+  },
+  "天津": {
+    "name": "天津",
+    "pinyin": "Tianjin",
+    "tier": "新一线",
+    "metro_lines": 10,
+    "metro_stations": 220,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "天津地铁APP",
+      "城市卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 3,
+    "peak_months": [
+      4,
+      5,
+      9,
+      10
+    ]
+  },
+  "苏州": {
+    "name": "苏州",
+    "pinyin": "Suzhou",
+    "tier": "新一线",
+    "metro_lines": 8,
+    "metro_stations": 210,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "苏e行",
+      "苏州市民卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 4,
+    "peak_months": [
+      3,
+      4,
+      5
+    ]
+  },
+  "郑州": {
+    "name": "郑州",
+    "pinyin": "Zhengzhou",
+    "tier": "新一线",
+    "metro_lines": 11,
+    "metro_stations": 200,
+    "starting_fare": 2,
+    "has_airport_express": true,
+    "payment_methods": [
+      "商易行",
+      "绿城通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 3,
+    "peak_months": [
+      4,
+      5,
+      9,
+      10
+    ]
+  },
+  "青岛": {
+    "name": "青岛",
+    "pinyin": "Qingdao",
+    "tier": "新一线",
+    "metro_lines": 8,
+    "metro_stations": 160,
+    "starting_fare": 2,
+    "has_airport_express": true,
+    "payment_methods": [
+      "青岛地铁APP",
+      "琴岛通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 3,
+    "peak_months": [
+      7,
+      8
+    ]
+  },
+  "合肥": {
+    "name": "合肥",
+    "pinyin": "Hefei",
+    "tier": "二线",
+    "metro_lines": 5,
+    "metro_stations": 140,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "合肥轨道APP",
+      "合肥通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 4,
+    "peak_months": [
+      4,
+      5,
+      9,
+      10
+    ]
+  },
+  "昆明": {
+    "name": "昆明",
+    "pinyin": "Kunming",
+    "tier": "二线",
+    "metro_lines": 6,
+    "metro_stations": 120,
+    "starting_fare": 2,
+    "has_airport_express": true,
+    "payment_methods": [
+      "昆明地铁APP",
+      "春城通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 4,
+    "peak_months": [
+      7,
+      8,
+      1,
+      2,
+      12
+    ]
+  },
+  "宁波": {
+    "name": "宁波",
+    "pinyin": "Ningbo",
+    "tier": "二线",
+    "metro_lines": 5,
+    "metro_stations": 120,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "宁波地铁APP",
+      "甬城通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 4,
+    "peak_months": [
+      4,
+      5
+    ]
+  },
+  "福州": {
+    "name": "福州",
+    "pinyin": "Fuzhou",
+    "tier": "二线",
+    "metro_lines": 5,
+    "metro_stations": 110,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "e福州",
+      "榕城通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 4,
+    "peak_months": [
+      3,
+      4,
+      5
+    ]
+  },
+  "厦门": {
+    "name": "厦门",
+    "pinyin": "Xiamen",
+    "tier": "二线",
+    "metro_lines": 3,
+    "metro_stations": 70,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "厦门地铁APP",
+      "e通卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 4,
+    "peak_months": [
+      1,
+      2,
+      5,
+      7,
+      8,
+      10
+    ]
+  },
+  "南昌": {
+    "name": "南昌",
+    "pinyin": "Nanchang",
+    "tier": "二线",
+    "metro_lines": 4,
+    "metro_stations": 100,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "鹭鹭行",
+      "洪城一卡通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 4,
+    "peak_months": [
+      4,
+      5,
+      10
+    ]
+  },
+  "沈阳": {
+    "name": "沈阳",
+    "pinyin": "Shenyang",
+    "tier": "二线",
+    "metro_lines": 5,
+    "metro_stations": 120,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "盛京通",
+      "沈阳地铁APP",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 3,
+    "peak_months": [
+      5,
+      9,
+      10
+    ]
+  },
+  "大连": {
+    "name": "大连",
+    "pinyin": "Dalian",
+    "tier": "二线",
+    "metro_lines": 6,
+    "metro_stations": 100,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "大连地铁APP",
+      "明珠卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 3,
+    "peak_months": [
+      7,
+      8
+    ]
+  },
+  "长春": {
+    "name": "长春",
+    "pinyin": "Changchun",
+    "tier": "二线",
+    "metro_lines": 5,
+    "metro_stations": 100,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "长春E出行",
+      "长春轨道卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 3,
+    "peak_months": [
+      1,
+      2
+    ]
+  },
+  "哈尔滨": {
+    "name": "哈尔滨",
+    "pinyin": "Harbin",
+    "tier": "三线",
+    "metro_lines": 3,
+    "metro_stations": 70,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "哈尔滨地铁APP",
+      "城市通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 3,
+    "peak_months": [
+      1,
+      2,
+      12
+    ]
+  },
+  "石家庄": {
+    "name": "石家庄",
+    "pinyin": "Shijiazhuang",
+    "tier": "三线",
+    "metro_lines": 3,
+    "metro_stations": 60,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "石家庄地铁APP",
+      "燕赵通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      4,
+      5,
+      9,
+      10
+    ]
+  },
+  "太原": {
+    "name": "太原",
+    "pinyin": "Taiyuan",
+    "tier": "三线",
+    "metro_lines": 2,
+    "metro_stations": 50,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "听景APP",
+      "太原交通卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      5,
+      9,
+      10
+    ]
+  },
+  "济南": {
+    "name": "济南",
+    "pinyin": "Jinan",
+    "tier": "二线",
+    "metro_lines": 3,
+    "metro_stations": 50,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "济南地铁APP",
+      "泉城通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 3,
+    "peak_months": [
+      4,
+      5,
+      9,
+      10
+    ]
+  },
+  "贵阳": {
+    "name": "贵阳",
+    "pinyin": "Guiyang",
+    "tier": "三线",
+    "metro_lines": 3,
+    "metro_stations": 80,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "一应黔行",
+      "贵州通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 4,
+    "peak_months": [
+      7,
+      8
+    ]
+  },
+  "南宁": {
+    "name": "南宁",
+    "pinyin": "Nanning",
+    "tier": "二线",
+    "metro_lines": 5,
+    "metro_stations": 100,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "南宁地铁APP",
+      "邕城通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 4,
+    "peak_months": [
+      3,
+      4,
+      10,
+      11
+    ]
+  },
+  "兰州": {
+    "name": "兰州",
+    "pinyin": "Lanzhou",
+    "tier": "三线",
+    "metro_lines": 2,
+    "metro_stations": 40,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "兰州轨道APP",
+      "甘肃交通卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      7,
+      8,
+      9
+    ]
+  },
+  "乌鲁木齐": {
+    "name": "乌鲁木齐",
+    "pinyin": "Urumqi",
+    "tier": "三线",
+    "metro_lines": 1,
+    "metro_stations": 21,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "乌鲁木齐地铁APP",
+      "红山一卡通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 3,
+    "peak_months": [
+      7,
+      8,
+      9
+    ]
+  },
+  "呼和浩特": {
+    "name": "呼和浩特",
+    "pinyin": "Hohhot",
+    "tier": "三线",
+    "metro_lines": 2,
+    "metro_stations": 44,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "青城地铁APP",
+      "青城通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      7,
+      8
+    ]
+  },
+  "佛山": {
+    "name": "佛山",
+    "pinyin": "Foshan",
+    "tier": "二线",
+    "metro_lines": 3,
+    "metro_stations": 70,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "佛山地铁APP",
+      "广佛通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 4,
+    "peak_months": [
+      3,
+      4
+    ]
+  },
+  "无锡": {
+    "name": "无锡",
+    "pinyin": "Wuxi",
+    "tier": "二线",
+    "metro_lines": 5,
+    "metro_stations": 100,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "码上行",
+      "无锡市民卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 4,
+    "peak_months": [
+      3,
+      4,
+      5
+    ]
+  },
+  "东莞": {
+    "name": "东莞",
+    "pinyin": "Dongguan",
+    "tier": "二线",
+    "metro_lines": 1,
+    "metro_stations": 25,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "东莞通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      1,
+      2,
+      11,
+      12
+    ]
+  },
+  "洛阳": {
+    "name": "洛阳",
+    "pinyin": "Luoyang",
+    "tier": "三线",
+    "metro_lines": 2,
+    "metro_stations": 35,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "洛易行",
+      "洛阳交通卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      4,
+      5
+    ]
+  },
+  "温州": {
+    "name": "温州",
+    "pinyin": "Wenzhou",
+    "tier": "三线",
+    "metro_lines": 2,
+    "metro_stations": 30,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "温州轨道APP",
+      "温州市民卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      4,
+      5
+    ]
+  },
+  "绍兴": {
+    "name": "绍兴",
+    "pinyin": "Shaoxing",
+    "tier": "三线",
+    "metro_lines": 2,
+    "metro_stations": 30,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "绍兴地铁APP",
+      "绍兴交通卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      4,
+      5
+    ]
+  },
+  "徐州": {
+    "name": "徐州",
+    "pinyin": "Xuzhou",
+    "tier": "三线",
+    "metro_lines": 3,
+    "metro_stations": 60,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "徐州地铁APP",
+      "淮海通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 4,
+    "taxi_friendly": 4,
+    "peak_months": [
+      4,
+      5,
+      10
+    ]
+  },
+  "常州": {
+    "name": "常州",
+    "pinyin": "Changzhou",
+    "tier": "三线",
+    "metro_lines": 2,
+    "metro_stations": 44,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "常州地铁APP",
+      "龙城通",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      4,
+      5
+    ]
+  },
+  "南通": {
+    "name": "南通",
+    "pinyin": "Nantong",
+    "tier": "三线",
+    "metro_lines": 2,
+    "metro_stations": 40,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "南通地铁APP",
+      "南通交通卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      4,
+      5
+    ]
+  },
+  "芜湖": {
+    "name": "芜湖",
+    "pinyin": "Wuhu",
+    "tier": "三线",
+    "metro_lines": 2,
+    "metro_stations": 36,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "芜湖轨道APP",
+      "芜湖交通卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      4,
+      5,
+      10
+    ]
+  },
+  "金华": {
+    "name": "金华",
+    "pinyin": "Jinhua",
+    "tier": "三线",
+    "metro_lines": 1,
+    "metro_stations": 30,
+    "starting_fare": 2,
+    "has_airport_express": false,
+    "payment_methods": [
+      "金轨智行",
+      "金华交通卡",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 4,
+    "peak_months": [
+      4,
+      5
+    ]
+  },
+  "珠海": {
+    "name": "珠海",
+    "pinyin": "Zhuhai",
+    "tier": "三线",
+    "metro_lines": 1,
+    "metro_stations": 14,
+    "starting_fare": 1,
+    "has_airport_express": false,
+    "payment_methods": [
+      "珠海TONG",
+      "微信",
+      "支付宝"
+    ],
+    "crowdedness": 5,
+    "taxi_friendly": 5,
+    "peak_months": [
+      1,
+      2,
+      11,
+      12
+    ]
+  }
+}
